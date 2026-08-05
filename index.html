@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Manager</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="card">
+      <h1>Study Manager</h1>
+      <p class="subtitle">Registre as tecnologias que está estudando.</p>
+      <form id="tech-form" class="tech-form">
+        <div class="field-group">
+          <label for="tech-input">Tecnologia</label>
+          <input id="tech-input" type="text" placeholder="Adicionar nova tecnologia" autocomplete="off" />
+        </div>
+        <button id="add-button" type="submit">Adicionar</button>
+      </form>
+      <div class="meta">
+        <p id="count-text" class="count-text">Nenhuma tecnologia adicionada</p>
+        <p id="status-text" class="status-text"></p>
+      </div>
+      <ul id="tech-list" class="tech-list"></ul>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

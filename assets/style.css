@@ -106,10 +106,41 @@ button:hover {
 }
 
 .status-text {
-  margin-top: 0.65rem;
-  color: #9f2c2c;
-  font-size: 0.92rem;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
   min-height: 1.2rem;
+  font-size: 0.92rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  color: #102014;
+  background: transparent;
+  border: 1px solid transparent;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+}
+
+.status-text.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.status-text.success {
+  color: #155630;
+  background: #e8f7ee;
+  border-color: #8dcf96;
+}
+
+.status-text.error {
+  color: #8f2b28;
+  background: #f9e5e1;
+  border-color: #d7928b;
 }
 
 .tech-list {

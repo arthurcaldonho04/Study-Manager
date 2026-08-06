@@ -6,6 +6,25 @@ const input = document.getElementById('tech-input')
 const list = document.getElementById('tech-list')
 const countText = document.getElementById('count-text')
 const statusText = document.getElementById('status-text')
+const MESSAGE_TIMEOUT = 3200
+let statusTimeout
+
+function showStatus(message = '', type = '') {
+  statusText.textContent = message
+  statusText.className = 'status-text'
+  if (type) statusText.classList.add(type)
+  if (message) {
+    statusText.classList.add('visible')
+  } else {
+    statusText.classList.remove('visible')
+  }
+  clearTimeout(statusTimeout)
+  if (!message) return
+  statusTimeout = setTimeout(() => {
+    statusText.textContent = ''
+    statusText.className = 'status-text'
+  }, MESSAGE_TIMEOUT)
+}
 
 function createListItem(tech) {
   const item = document.createElement('li')
@@ -35,10 +54,9 @@ function renderCount() {
     : 'Nenhuma tecnologia adicionada'
 }
 
-function updateView(message = '') {
+function updateView() {
   renderList()
   renderCount()
-  statusText.textContent = message
 }
 
 function handleFormSubmit(event) {
@@ -46,12 +64,13 @@ function handleFormSubmit(event) {
   const value = input.value
   const result = addTechnology(value)
   if (!result.success) {
-    statusText.textContent = result.message || ''
+    showStatus(result.message || '', 'error')
     input.focus()
     return
   }
   input.value = ''
-  updateView('')
+  updateView()
+  showStatus(result.message, 'success')
 }
 
 function handleListClick(event) {

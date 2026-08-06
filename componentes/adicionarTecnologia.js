@@ -8,7 +8,7 @@ export function addTechnology(nome) {
     return { success: false, message: 'Tecnologia já existe' }
   }
   tecnologias.push(tech)
-  return { success: true }
+  return { success: true, message: 'Tecnologia adicionada com sucesso' }
 }
 
 export function getTechnologies() {

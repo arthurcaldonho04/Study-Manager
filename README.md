@@ -1,6 +1,6 @@
 # Study Manager
 
-Aplicação simples e visualmente limpa para registrar as tecnologias de programação que você está estudando.
+Aplicação simples e visualmente limpa para registrar as tecnologias de programação que estou estudando.
 
 A interface foi pensada para ser objetiva, moderna e profissional, com foco em organização e experiência de uso.
 

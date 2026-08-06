@@ -11,13 +11,13 @@ A interface foi pensada para ser objetiva, moderna e profissional, com foco em o
 ## Demonstração
 
 ### Tela inicial
-![Tela inicial com input](images%20readme/printcominput.png)
+![Tela inicial com input](images-readme/printcominput.png)
 
 ### Adicionando uma tecnologia
-![Adicionando tecnologia com sucesso](images%20readme/printinputadd.png)
+![Adicionando tecnologia com sucesso](images-readme/printinputadd.png)
 
 ### Tentativa de duplicata
-![Mensagem de erro ao tentar adicionar tecnologia já existente](images%20readme/printinputrepetido.png)
+![Mensagem de erro ao tentar adicionar tecnologia já existente](images-readme/printinputrepetido.png)
 
 ## Funcionalidades
 

@@ -103,6 +103,29 @@ button:hover {
   margin: 0;
   color: #3f5d48;
   font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.count-text--empty {
+  display: block;
+}
+
+.count-value {
+  display: inline-block;
+  font-weight: 700;
+  color: #1b5e40;
+  min-width: 1.25rem;
+}
+
+.count-value--animate {
+  animation: count-pop 0.35s ease;
+}
+
+.count-label {
+  color: #3f5d48;
 }
 
 .status-text {
@@ -174,6 +197,20 @@ button:hover {
 
 .remove-button:hover {
   background: #e3efea;
+}
+
+@keyframes count-pop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 @media (max-width: 420px) {

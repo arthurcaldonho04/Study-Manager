@@ -1,10 +1,13 @@
 ﻿import { addTechnology, getTechnologies } from './componentes/adicionarTecnologia.js'
 import { removeTechnology } from './componentes/removerTecnologia.js'
+import { renderCounter } from './componentes/contadorTecnologias.js'
 
 const form = document.getElementById('tech-form')
 const input = document.getElementById('tech-input')
 const list = document.getElementById('tech-list')
 const countText = document.getElementById('count-text')
+const countValue = document.getElementById('count-value')
+const countLabel = document.getElementById('count-label')
 const statusText = document.getElementById('status-text')
 const MESSAGE_TIMEOUT = 3200
 let statusTimeout
@@ -48,10 +51,12 @@ function renderList() {
 }
 
 function renderCount() {
-  const total = getTechnologies().length
-  countText.textContent = total
-    ? `${total} ${total === 1 ? 'tecnologia registrada' : 'tecnologias registradas'}`
-    : 'Nenhuma tecnologia adicionada'
+  renderCounter({
+    countText,
+    countValue,
+    countLabel,
+    getTotal: () => getTechnologies().length
+  })
 }
 
 function updateView() {

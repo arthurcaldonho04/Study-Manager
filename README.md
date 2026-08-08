@@ -40,9 +40,7 @@ A interface foi pensada para ser objetiva, moderna e profissional, com foco em o
 
 ## Como executar
 
-Você pode abrir o arquivo `index.html` diretamente no navegador.
-
-Ou, se preferir, pode usar um servidor local simples.
+É recomendado a utilização de um servidor local simples
 
 Exemplo com Python:
 
@@ -97,6 +95,3 @@ Study Manager/
 
 Desenvolvido por **Arthur Caldonho**
 
-## Licença
-
-Este projeto está sob a licença MIT. Sinta-se livre para usar, estudar e adaptar.

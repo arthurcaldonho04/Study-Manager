@@ -1,4 +1,4 @@
-﻿import { tecnologias, normalizar } from './tecnologias.js'
+import { tecnologias, normalizar, saveToStorage } from './tecnologias.js'
 
 export function addTechnology(nome) {
   const tech = nome.trim()
@@ -8,6 +8,7 @@ export function addTechnology(nome) {
     return { success: false, message: 'Tecnologia já existe' }
   }
   tecnologias.push(tech)
+  saveToStorage()
   return { success: true, message: 'Tecnologia adicionada com sucesso' }
 }
 

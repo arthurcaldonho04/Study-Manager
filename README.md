@@ -83,8 +83,8 @@ Study Manager/
 
 ## Roadmap
 
-### Sprint 3 (próxima)
-- [ ] Persistência de dados com `localStorage`
+### Sprint 3 (concluída)
+- [x] Persistência de dados com `localStorage`
 
 ### Ideias futuras
 - [ ] Adicionar categorias ou níveis de estudo (ex: iniciante, intermediário, avançado)

@@ -185,6 +185,13 @@ button:hover {
   border: 1px solid #dde9dd;
 }
 
+.tech-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.more-button,
 .remove-button {
   border: none;
   background: #f1f5f1;
@@ -195,6 +202,7 @@ button:hover {
   transition: background 0.2s ease;
 }
 
+.more-button:hover,
 .remove-button:hover {
   background: #e3efea;
 }
@@ -217,4 +225,84 @@ button:hover {
   .card {
     padding: 24px 18px;
   }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 32, 20, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.modal-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  width: min(480px, 100%);
+  max-height: min(80vh, 560px);
+  overflow-y: auto;
+}
+
+.modal:focus {
+  outline: none;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.modal-close {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border-radius: 10px;
+  background: #f1f5f1;
+  color: #1f4c33;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  background: #e3efea;
+}
+
+.modal-body {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 12px;
+}
+
+.modal-loading {
+  margin: 0;
+  color: #4c6b55;
+}
+
+.modal-description {
+  margin: 0;
+  color: #163c25;
+  line-height: 1.5;
+}
+
+.modal-stars {
+  margin: 0;
+  font-weight: 700;
+  color: #1b5e40;
 }

@@ -6,6 +6,7 @@ A interface foi pensada para ser objetiva, moderna e profissional, com foco em o
 
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%20Modules-f7df1e)
+![API](https://img.shields.io/badge/GitHub%20API-integrada-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 ## Demonstração
@@ -29,6 +30,9 @@ A interface foi pensada para ser objetiva, moderna e profissional, com foco em o
 - Contador visual animado
 - Suporte a leitores de tela nas mensagens de status (`aria-live`)
 - Estrutura modular em JavaScript (ES6 Modules)
+- Consulta de informações reais sobre cada tecnologia via GitHub Search API (descrição e número de estrelas do repositório mais popular)
+- Tradução automática da descrição para português (via MyMemory Translation API), com fallback para o texto original em inglês caso a tradução falhe
+- Modal acessível para exibir os detalhes: fecha com Esc, clique fora ou botão dedicado, movendo e devolvendo o foco do teclado corretamente
 
 ## Tecnologias utilizadas
 
@@ -37,6 +41,9 @@ A interface foi pensada para ser objetiva, moderna e profissional, com foco em o
 - JavaScript puro (Vanilla JS)
 - DOM API
 - Módulos ES6 (`import` / `export`)
+- Consumo de APIs REST (fetch, async/await, tratamento de erros)
+- [GitHub Search API](https://docs.github.com/en/rest/search)
+- [MyMemory Translation API](https://mymemory.translated.net/)
 
 ## Como executar
 
@@ -64,11 +71,16 @@ Study Manager/
 ├── main.js
 ├── assets/
 │   └── style.css
-└── componentes/
-    ├── adicionarTecnologia.js
-    ├── removerTecnologia.js
-    ├── tecnologias.js
-    └── contadorTecnologias.js
+├── componentes/
+│   ├── adicionarTecnologia.js
+│   ├── removerTecnologia.js
+│   ├── tecnologias.js
+│   ├── contadorTecnologias.js
+│   ├── detalhesTecnologia.js
+│   └── modalTecnologia.js
+└── services/
+    ├── githubApi.js
+    └── translateApi.js
 ```
 
 ### Responsabilidade de cada módulo
@@ -79,6 +91,10 @@ Study Manager/
 | `adicionarTecnologia.js` | Valida e adiciona novas tecnologias, impedindo duplicidade |
 | `removerTecnologia.js` | Remove uma tecnologia da lista |
 | `contadorTecnologias.js` | Renderiza o contador com animação e mensagens de estado (vazio/com itens) |
+| `detalhesTecnologia.js` | Orquestra a busca de detalhes, aciona a API do GitHub, a tradução, e controla o ciclo de vida do modal |
+| `modalTecnologia.js` | Cria, exibe e fecha o modal de detalhes, cuidando de foco e acessibilidade |
+| `services/githubApi.js` | Busca dados de um repositório na GitHub Search API |
+| `services/translateApi.js` | Traduz a descrição retornada para português, com fallback seguro |
 | `main.js` | Orquestra tudo: conecta o DOM aos módulos, sem lógica de negócio própria |
 
 ## Roadmap
@@ -86,7 +102,16 @@ Study Manager/
 ### Sprint 3 (concluída)
 - [x] Persistência de dados com `localStorage`
 
+### Sprint 4 (concluída)
+- [x] Botão "Saiba mais" para cada tecnologia cadastrada
+- [x] Integração com a GitHub Search API (descrição e popularidade/estrelas)
+- [x] Tradução automática da descrição para português, com fallback para o texto original
+- [x] Estado de carregamento durante a busca
+- [x] Tratamento de erros de rede/API reaproveitando o sistema de mensagens existente
+- [x] Modal acessível (fecha com Esc, clique fora ou botão; gerencia foco do teclado)
+
 ### Ideias futuras
+- [ ] Cache simples de resultados já buscados, para evitar nova chamada à API ao reabrir a mesma tecnologia
 - [ ] Adicionar categorias ou níveis de estudo (ex: iniciante, intermediário, avançado)
 - [ ] Filtrar tecnologias por status
 - [ ] Deploy em GitHub Pages / Netlify / Vercel
